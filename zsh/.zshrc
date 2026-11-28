@@ -29,8 +29,6 @@ export VISUAL='nvim'
 
 export JULIA_PROJECT="@."
 
-export TYPST_PACKAGE_PATH="$HOME/.typst-packages"
-
 # uv / local tooling environment
 [ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
 
