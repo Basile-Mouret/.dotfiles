@@ -21,9 +21,9 @@ return {
   s("theorem", {
     t("#theorem(\""),
     i(1, "name"),
-    t("\")[\n"),
+    t({ "\")[", "" }),
     i(2, "content"),
-    t("\n]"),
+    t({ "", "]" }),
   }),
   s("proposition", {
     t("#proposition["),
@@ -43,9 +43,9 @@ return {
   s("def", {
     t("#definition(\""),
     i(1, "name"),
-    t("\")[\n"),
+    t({ "\")[", "" }),
     i(2, "content"),
-    t("\n]"),
+    t({ "", "]" }),
   }),
   s("corollary", {
     t("#corollary["),
@@ -55,14 +55,31 @@ return {
   s("example", {
     t("#example(\""),
     i(1, "name"),
-    t("\")[\n"),
+    t({ "\")[", "" }),
     i(2, "content"),
-    t("\n]"),
+    t({ "", "]" }),
   }),
   s("remark", {
     t("#remark["),
     i(1, "content"),
     t("]"),
+  }),
+  s("exercise", {
+    t("#exercise(\""),
+    i(1, "title"),
+    t({ "\")[", "" }),
+    i(2, "content"),
+    t({ "", "]" }),
+  }),
+  s("solution", {
+    t({ "#solution[", "" }),
+    i(1, "content"),
+    t({ "", "]" }),
+  }),
+  s("answer", {
+    t({ "#answer[", "" }),
+    i(1, "content"),
+    t({ "", "]" }),
   }),
   s("attention", {
     t("#attention["),

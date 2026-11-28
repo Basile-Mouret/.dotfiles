@@ -1,14 +1,14 @@
-[opener]
-vscode = [
-    { run = 'code %s', orphan = true, desc = "Open in VS Code", for = "unix" }
-]
-
-zathura = [
-    { run = 'zathura %s', orphan = true, desc = "Open in Zathura", for = "unix" }
-]
-
-[open]
-prepend_rules = [
-    { url = "*.ipynb", use = "vscode" },
-    { mime = "application/pdf", use = "zathura" }
-]
+# [opener]
+# vscode = [
+#     { run = 'code %s', orphan = true, desc = "Open in VS Code", for = "unix" }
+# ]
+#
+# zathura = [
+#     { run = 'zathura %s', orphan = true, desc = "Open in Zathura", for = "unix" }
+# ]
+#
+# [open]
+# prepend_rules = [
+#     { url = "*.ipynb", use = "vscode" },
+#     { mime = "application/pdf", use = "zathura" }
+# ]
