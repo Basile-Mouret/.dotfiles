@@ -1,0 +1,4 @@
+[submodule "typst/.local/share/typst/packages"]
+	path = typst/.local/share/typst/packages
+	url = git@github.com:Basile-Mouret/typst-packages.git
+	branch = main
