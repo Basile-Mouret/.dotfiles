@@ -16,14 +16,19 @@ return {
     t("$"),
   }),
 
-  -- theorems
-  
+  -- theorems (from @local/theorems, re-exported by @local/notes)
+
   s("theorem", {
     t("#theorem(\""),
     i(1, "name"),
     t("\")[\n"),
     i(2, "content"),
     t("\n]"),
+  }),
+  s("proposition", {
+    t("#proposition["),
+    i(1, "content"),
+    t("]"),
   }),
   s("lemma", {
     t("#lemma["),
@@ -56,6 +61,11 @@ return {
   }),
   s("remark", {
     t("#remark["),
+    i(1, "content"),
+    t("]"),
+  }),
+  s("attention", {
+    t("#attention["),
     i(1, "content"),
     t("]"),
   }),
@@ -152,7 +162,7 @@ return {
   s("sigma", { t("sigma") }),
   s("phi", { t("phi") }),
   s("omega", { t("omega") }),
-  
+
   -- Common math symbols
 
   s("infty", { t("infinity") }),
@@ -166,14 +176,14 @@ return {
   s("in", { t("in") }),
   s("notin", { t("in.not") }),
   s("cup", { t("union") }),
-  s("cap", { t("sect") }),
+  s("cap", { t("inter") }), -- `sect` was removed in recent Typst versions
   s("empty", { t("emptyset") }),
 
   -- templates
 
   s("notes_cours", {
     t({
-      "#import \"@local/notes-template:1.0.0\": notes_template",
+      "#import \"@local/notes:0.1.0\": *",
       "",
       "#show: notes_template(",
       "  course: \""
@@ -182,18 +192,16 @@ return {
     t({"\",", "  title: \""}),
     i(2, "Title"),
     t({"\",", "  date: \""}),
-    i(3, "Date"),
+    i(3, os.date("%d-%m-%Y")),
     t({"\",", "  professor: \""}),
     i(4, "Professor"),
     t({
-      "\"", 
+      "\",",
       ")",
       "",
-      "#import \"@local/theorems:1.0.0\": *",
-      "#set heading(numbering:\"I.1\")",
-      "#show: great-theorems-init"
-      })
-
+      ""
+    }),
+    i(0),
   }),
 
   --

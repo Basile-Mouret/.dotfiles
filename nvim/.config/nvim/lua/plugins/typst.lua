@@ -5,7 +5,8 @@ return {
   lazy = false,
   version = '1.*',
   opts = {
-    open_cmd = "zen-browser --new-window %s >/dev/null 2>&1 &",
+    -- open_cmd = "zen-browser --new-window %s >/dev/null 2>&1 &",
+    open_cmd = 'flatpak run app.zen_browser.zen --new-window %s 2>/dev/null',
     
     -- === NEW: Add this function to fix the root path ===
     get_root = function(path_of_main_file)
