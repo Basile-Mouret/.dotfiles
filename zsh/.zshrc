@@ -29,6 +29,8 @@ export VISUAL='nvim'
 
 export JULIA_PROJECT="@."
 
+export TYPST_PACKAGE_PATH="$HOME/.typst-packages"
+
 # uv / local tooling environment
 [ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
 
@@ -70,6 +72,10 @@ alias ld='lazydocker'
 alias o='xdg-open'
 alias open='xdg-open'
 
+alias zen='flatpak run app.zen_browser.zen'
+
+#alias code='flatpak run com.visualstudio.code'
+
 alias paraview='flatpak run org.paraview.ParaView'
 compdef _files paraview
 
@@ -109,7 +115,11 @@ function zvm_after_init() {
 
 # !! Contents within this block are managed by juliaup !!
 
-path=("$HOME/.juliaup/bin" $path)
+path=('/home/user/.juliaup/bin' $path)
 export PATH
+# Tab completion for juliaup and julia channel selection
+[ -f "/home/user/.julia/juliaup/completions/zsh.zsh" ] && source "/home/user/.julia/juliaup/completions/zsh.zsh"
 
 # <<< juliaup initialize <<<
+
+. "$HOME/.local/share/../bin/env"
