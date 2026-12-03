@@ -1,11 +1,7 @@
-Todo:
-write instructions for PC
-write instructions for servers
-ex : 
-Dotfiles/zsh/.zshrc
-Dotfiles/zsh/.zsh/cluster.zsh     # module loads, scratch paths, conda setup
-Dotfiles/zsh/.zsh/desktop.zsh     # GUI aliases, kitty integration, etc.
+Dotfiles, managed with GNU stow.
 
-+ different ways of installing starship, neovim etc. (dnf, guix or simply put executable in ~/usr/bin)
-+ make simpler versions for zshrc and neovim
-+ use stow / ln -s when not available
+- Laptop (Fedora COSMIC): [SETUP.md](SETUP.md)
+- Clusters (no root): [CLUSTER.md](CLUSTER.md)
+- Personal servers: TODO (see SETUP.md)
+
+zsh: common `zsh/.zshrc` + one machine file in `~/.zsh/`: `zsh-desktop` or `zsh-cluster`.
