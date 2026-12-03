@@ -68,7 +68,8 @@ sudo systemctl enable --now asusd.service power-profiles-daemon.service
 sudo dnf install \
   zsh kitty neovim tmux yazi lazygit lsd starship stow btop tree typst keyd topgrade glow cargo dbus-devel \
   firacode-nerd-fonts robotomono-nerd-fonts nerdfontssymbolsonly-nerd-fonts \
-  code steam thunderbird okular nheko tailscale openmodelica-nightly gmsh
+  code steam thunderbird okular nheko tailscale openmodelica-nightly gmsh \
+  mangohud falcond gamescope gamescope-session-steam
 
 chsh -s /usr/bin/zsh
 ```
@@ -82,7 +83,8 @@ flatpak install flathub \
   org.prismlauncher.PrismLauncher org.pwmt.zathura org.zotero.Zotero \
   org.octave.Octave org.paraview.ParaView \
   io.github.kolunmi.Bazaar it.mijorus.gearlever \
-  io.github.AceMythos.cosmic-ext-applet-power-monitor
+  io.github.AceMythos.cosmic-ext-applet-power-monitor \
+  com.vysp3r.ProtonPlus io.github.philipk.boilr
 ```
 
 ## 7. User tools
@@ -234,7 +236,40 @@ Applied by hand in **Settings**. Settings files: `~/.config/cosmic/` (not in the
 Panel applet: Power Monitor (Flatpak, see Flatpaks).
 
 ## Gaming
-TODO
+
+| Launcher | Source |
+|---|---|
+| Steam | dnf (RPM Fusion), see [RPM Fusion Steam](https://rpmfusion.org/Howto/Steam) |
+| Heroic (Epic/GOG), Prism (Minecraft) | Flatpak |
+| Emulators | AppImage, managed with Gear Lever |
+
+Packages are in the dnf and Flatpak lists above: mangohud, falcond, gamescope, gamescope-session-steam, ProtonPlus, BoilR.
+
+**Steam**
+- Settings → Compatibility → Steam Play for all titles.
+- Install Proton-CachyOS with [ProtonPlus](https://github.com/Vysp3r/ProtonPlus).
+- Desktop launch option: `mangohud %command%`.
+
+**falcond** ([repo](https://git.pika-os.com/general-packages/falcond)): automatic per-game performance profiles, no launch option needed. Conflicts with gamemode.
+```sh
+sudo systemctl enable --now falcond
+```
+
+**Gamescope session** ([gamescope](https://github.com/ValveSoftware/gamescope) · [gamescope-session](https://github.com/ChimeraOS/gamescope-session))
+- Log out, then pick the Steam (gamescope) session in the greeter. *Switch to Desktop* goes back.
+- Every game must be in Steam: use [BoilR](https://github.com/PhilipK/BoilR) for Heroic games, and Steam → *Add a Non-Steam Game* for everything else.
+- Games with their own launcher: add a skip argument in Heroic → game settings → *Game arguments*. For CD Projekt RED games it's `--launcher-skip`.
+
+**MangoHud** ([docs](https://github.com/flightlessmango/MangoHud))
+- Desktop: per game via launch option or Heroic's toggle. `Right Shift + F12` shows or hides it. Config: `~/.config/MangoHud/MangoHud.conf`.
+- Gamescope session: Quick Access (`…`) → Performance → Overlay level.
+
+**dGPU (RTX 4060)**
+- Desktop: right-click → *Launch using discrete GPU*.
+- Session: check the GPU line in MangoHud. If a game is on the iGPU, use the launch option:
+  `__NV_PRIME_RENDER_OFFLOAD=1 __VK_LAYER_NV_optimus=NVIDIA_only __GLX_VENDOR_LIBRARY_NAME=nvidia %command%`
+
+**After an NVIDIA driver update:** run `flatpak update` and check that `flatpak list --runtime | grep nvidia` matches `modinfo -F version nvidia`. Otherwise Flatpak apps lose GPU acceleration.
 
 ## Clusters
 See [CLUSTER.md](CLUSTER.md).
