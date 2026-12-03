@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Yazi
+Icon=/usr/share/icons/hicolor/1024x1024/apps/yazi.png
+Type=Application
+Exec=env EDITOR=nvim VISUAL=nvim kitty -e yazi %f
+Terminal=false
+MimeType=inode/directory;
+Categories=System;FileManager;
