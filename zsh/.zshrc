@@ -21,7 +21,7 @@ setopt HIST_VERIFY             # expand !! before running it
 
 # --- 3. Path ------------------------------------------------
 typeset -U path PATH           # auto-deduplicate (juliaup keeps prepending)
-path=("$HOME/.local/bin" "$HOME/.opencode/bin" $path "$HOME/.julia/bin")
+path=("$HOME/.local/bin" "$HOME/.cargo/bin" "$HOME/.opencode/bin" $path "$HOME/.julia/bin")
 
 # --- 4. Editor & tooling ------------------------------------
 export EDITOR='nvim'
@@ -64,18 +64,10 @@ alias v='nvim'
 alias vi='nvim'
 alias vim='nvim'
 
+alias md='glow -t'
+
 alias lg='lazygit'
 alias ld='lazydocker'
-
-alias o='xdg-open'
-alias open='xdg-open'
-
-alias zen='flatpak run app.zen_browser.zen'
-
-#alias code='flatpak run com.visualstudio.code'
-
-alias paraview='flatpak run org.paraview.ParaView'
-compdef _files paraview
 
 # Fixes terminfo on remote hosts that don't know xterm-kitty
 [[ "$TERM" == xterm-kitty ]] && alias ssh='kitten ssh'
@@ -90,11 +82,16 @@ function y() {
     rm -f -- "$tmp"
 }
 
-# --- 8. Prompt ----------------------------------------------
-# Config is read from ~/.config/starship.toml (stow puts it there)
-eval "$(starship init zsh)"
+# --- 8. Machine-specific config -----------------------------
+# ~/.zsh/desktop.zsh (stow zsh-desktop) or ~/.zsh/cluster.zsh (stow zsh-cluster)
+for f in ~/.zsh/*.zsh(N); do source "$f"; done
+unset f
 
-# --- 9. Vi mode (keep near the end) -------------------------
+# --- 9. Prompt ----------------------------------------------
+# Config is read from ~/.config/starship.toml (stow puts it there)
+command -v starship >/dev/null && eval "$(starship init zsh)"
+
+# --- 10. Vi mode (keep near the end) ------------------------
 # Install: git clone --depth 1 https://github.com/jeffreytse/zsh-vi-mode ~/.zsh/zsh-vi-mode
 function zvm_after_init() {
   zmodload zsh/terminfo
@@ -105,7 +102,7 @@ function zvm_after_init() {
 [ -f "$HOME/.zsh/zsh-vi-mode/zsh-vi-mode.plugin.zsh" ] \
   && source "$HOME/.zsh/zsh-vi-mode/zsh-vi-mode.plugin.zsh"
 
-# --- 10. Secrets --------------------------------------------
+# --- 11. Secrets --------------------------------------------
 # Keep this file OUT of the dotfiles repo
 [ -f ~/.zsh_secrets ] && source ~/.zsh_secrets
 
@@ -113,11 +110,9 @@ function zvm_after_init() {
 
 # !! Contents within this block are managed by juliaup !!
 
-path=('/home/user/.juliaup/bin' $path)
+path=("${HOME}/.juliaup/bin" $path)
 export PATH
 # Tab completion for juliaup and julia channel selection
-[ -f "/home/user/.julia/juliaup/completions/zsh.zsh" ] && source "/home/user/.julia/juliaup/completions/zsh.zsh"
+[ -f "${HOME}/.julia/juliaup/completions/zsh.zsh" ] && source "${HOME}/.julia/juliaup/completions/zsh.zsh"
 
 # <<< juliaup initialize <<<
-
-. "$HOME/.local/share/../bin/env"
