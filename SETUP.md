@@ -122,8 +122,8 @@ git config --global commit.gpgsign true
 ```sh
 git clone --recurse-submodules git@github.com:Basile-Mouret/.dotfiles.git ~/Dotfiles
 cd ~/Dotfiles
-stow zsh nvim kitty tmux yazi starship typst applications vscode
-stow --no-folding zsh-desktop   # ~/.zsh also holds zsh-vi-mode
+stow zsh nvim kitty yazi starship typst applications vscode
+stow --no-folding zsh-desktop tmux   # ~/.zsh and ~/.config/tmux also hold cloned plugins
 git clone --depth 1 https://github.com/jeffreytse/zsh-vi-mode ~/.zsh/zsh-vi-mode
 git clone https://github.com/catppuccin/tmux ~/.config/tmux/plugins/catppuccin/tmux
 ```
@@ -166,7 +166,7 @@ nvim   # first launch: lazy installs plugins, treesitter builds typst/lua/markdo
 **LSPs** (enabled in `lua/config/lsp.lua`):
 
 ```vim
-:MasonInstall tinymist harper-ls clangd
+:MasonInstall tinymist harper-ls clangd basedpyright ruff
 ```
 
 ```sh
@@ -180,6 +180,8 @@ julia --project=~/.julia/environments/nvim-lspconfig -e 'using Pkg; Pkg.add("Lan
 | harper-ls | Grammar/spell: md, tex, typst, gitcommit. Dictionary: `spell/en.utf-8.add` (`zg`) |
 | clangd | C/C++ |
 | julials | Julia |
+| basedpyright | Python types, completion (picks up `.venv` from `uv`) |
+| ruff | Python lint, format, import sorting |
 
 **Plugins**
 
@@ -194,7 +196,7 @@ julia --project=~/.julia/environments/nvim-lspconfig -e 'using Pkg; Pkg.add("Lan
 | which-key | shows keymaps |
 | minuet-ai | disabled (OpenRouter AI completion) |
 
-**Behaviour:** leader `Space` · auto-save on leaving insert mode · `gy`/`gp` system clipboard · visual `( [ { " '` surround the selection · `Tab`/`S-Tab` indent.
+**Behaviour:** leader `Space` · auto-save on leaving insert mode · `gy`/`gp` system clipboard · visual `( [ { " '` surround the selection · `Tab`/`S-Tab` indent · `<leader>cf` format (no format-on-save, it would fight auto-save).
 
 ## VS Code
 
