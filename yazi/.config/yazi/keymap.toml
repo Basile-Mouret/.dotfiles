@@ -1,6 +1,6 @@
-[[manager.prepend_keymap]]
+[[mgr.prepend_keymap]]
 on   = [ "c", "o" ]
-run  = 'shell "code -n \"$@\"" --orphan --confirm'
+run  = "shell --orphan -- code %h"
 desc = "Open hovered file/folder in VS Code"
 
 [[mgr.prepend_keymap]]
