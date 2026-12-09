@@ -12,6 +12,7 @@ return {
         "typst",
         "lua",
         "markdown",
+        "python",
       },
       -- Enable syntax highlighting
       highlight = {

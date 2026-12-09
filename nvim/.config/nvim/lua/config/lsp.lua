@@ -86,3 +86,34 @@ vim.lsp.config("julials", {
   end,
 })
 vim.lsp.enable("julials")
+
+-- Python: basedpyright = types/completion, ruff = lint/format/imports
+vim.lsp.config("basedpyright", {
+  on_attach = on_attach_general,
+  -- Nearest folder with a venv/project file wins over a parent git repo
+  -- (one git repo holding several projects, each with its own .venv)
+  root_markers = {
+    { ".venv", "pyproject.toml", "requirements.txt", "setup.py", "pyrightconfig.json" },
+    ".git",
+  },
+  settings = {
+    basedpyright = {
+      disableOrganizeImports = true,                -- ruff sorts imports
+      analysis = { typeCheckingMode = "standard" },
+    },
+  },
+})
+vim.lsp.enable("basedpyright")
+
+vim.lsp.config("ruff", {
+  on_attach = function(client, bufnr)
+    client.server_capabilities.hoverProvider = false -- use basedpyright's hover
+    on_attach_general(client, bufnr)
+  end,
+})
+vim.lsp.enable("ruff")
+
+-- Format with whichever LSP supports it (ruff, tinymist, clangd...)
+vim.keymap.set("n", "<leader>cf", function()
+  vim.lsp.buf.format({ async = true })
+end, { desc = "Format file" })
