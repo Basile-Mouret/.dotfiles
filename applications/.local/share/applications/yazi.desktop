@@ -2,7 +2,7 @@
 Name=Yazi
 Icon=/usr/share/icons/hicolor/1024x1024/apps/yazi.png
 Type=Application
-Exec=env EDITOR=nvim VISUAL=nvim kitty -e yazi %f
+Exec=env EDITOR=nvim VISUAL=nvim kitty -o confirm_os_window_close=0 -e yazi %f
 Terminal=false
 MimeType=inode/directory;
 Categories=System;FileManager;
