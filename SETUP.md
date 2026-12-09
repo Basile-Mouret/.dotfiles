@@ -123,6 +123,7 @@ git config --global commit.gpgsign true
 git clone --recurse-submodules git@github.com:Basile-Mouret/.dotfiles.git ~/Dotfiles
 cd ~/Dotfiles
 stow zsh nvim kitty tmux yazi starship typst applications vscode
+stow --no-folding gamescope   # waits for the COSMIC greeter before gamescope starts
 stow --no-folding zsh-desktop   # ~/.zsh also holds zsh-vi-mode
 git clone --depth 1 https://github.com/jeffreytse/zsh-vi-mode ~/.zsh/zsh-vi-mode
 git clone https://github.com/catppuccin/tmux ~/.config/tmux/plugins/catppuccin/tmux
@@ -257,6 +258,9 @@ sudo systemctl enable --now falcond
 
 **Gamescope session** ([gamescope](https://github.com/ValveSoftware/gamescope) · [gamescope-session](https://github.com/ChimeraOS/gamescope-session))
 - Log out, then pick the Steam (gamescope) session in the greeter. *Switch to Desktop* goes back.
+- If it drops straight back to login: the greeter still held the GPU (`Device or resource busy` in `journalctl --user -b | grep gamescope`). The `gamescope` stow package fixes this. It also sets a portal backend for the session (Flatpak apps need it).
+- HDR: the `gamescope` package enables it and declares the OLED panel as HDR (its EDID hides it in the DisplayID block). Then Steam → Settings → Display → *Enable HDR*, plus the in-game HDR option.
+- Resolution: Steam → Settings → Display → resolution = native; per app: Properties → Game resolution → Native.
 - Every game must be in Steam: use [BoilR](https://github.com/PhilipK/BoilR) for Heroic games, and Steam → *Add a Non-Steam Game* for everything else.
 - Games with their own launcher: add a skip argument in Heroic → game settings → *Game arguments*. For CD Projekt RED games it's `--launcher-skip`.
 

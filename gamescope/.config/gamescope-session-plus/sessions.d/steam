@@ -1,0 +1,13 @@
+# Sourced by gamescope-session-plus before gamescope starts.
+# Wait (max 10 s) for the COSMIC greeter session to release the GPU,
+# otherwise gamescope fails with "Device or resource busy" and drops back to login.
+for _i in $(seq 50); do
+    loginctl list-sessions --no-legend | grep -q cosmic-greeter || break
+    sleep 0.2
+done
+unset _i
+
+# HDR: gamescope-session-plus only passes --hdr-enabled when both are set.
+# The panel itself is declared HDR-capable in ~/.config/gamescope/scripts/asus.g14.oled.lua
+ENABLE_GAMESCOPE_WSI=1
+ENABLE_GAMESCOPE_HDR=1
